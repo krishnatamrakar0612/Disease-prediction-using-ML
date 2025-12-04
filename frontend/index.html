@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Predictor AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <div style="flex: 1;"></div> <!-- Spacer -->
+                <button id="logout-btn" class="secondary-btn"
+                    style="background: transparent; border: 1px solid var(--glass-border); color: #94a3b8; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; transition: all 0.2s;">
+                    Logout
+                </button>
+            </div>
+            <h1>Disease Predictor <span class="highlight">AI</span></h1>
+            <p>Advanced Machine Learning for Health Analysis</p>
+        </header>
+
+        <main>
+            <div class="card input-section">
+                <h2>Select Symptoms</h2>
+                <div class="search-box">
+                    <input type="text" id="symptom-search" placeholder="Search for symptoms (e.g., headache, fever)...">
+                    <div id="symptom-list" class="dropdown-list hidden"></div>
+                </div>
+
+                <div class="selected-symptoms-container">
+                    <h3>Selected Symptoms:</h3>
+                    <div id="selected-symptoms" class="tags-container">
+                        <span class="placeholder-text">No symptoms selected yet.</span>
+                    </div>
+                </div>
+
+                <button id="predict-btn" class="primary-btn" disabled>
+                    Analyze Symptoms
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="results-section" class="results-section hidden">
+                <h2>Prediction Results</h2>
+                <div class="cards-grid">
+                    <div class="result-card" style="--delay: 0.1s">
+                        <div class="icon">🌳</div>
+                        <h3>Decision Tree</h3>
+                        <p id="result-dt" class="result-value">Loading...</p>
+                    </div>
+                    <div class="result-card" style="--delay: 0.2s">
+                        <div class="icon">🌲</div>
+                        <h3>Random Forest</h3>
+                        <p id="result-rf" class="result-value">Loading...</p>
+                    </div>
+                    <div class="result-card" style="--delay: 0.3s">
+                        <div class="icon">📊</div>
+                        <h3>Naive Bayes</h3>
+                        <p id="result-nb" class="result-value">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Scikit-Learn & FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
